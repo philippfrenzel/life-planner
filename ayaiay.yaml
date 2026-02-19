@@ -1,0 +1,42 @@
+name: life-planner
+version: 1.0.0
+display_name: Life Planner
+description: >
+  Zielbild- und Lebensphasen-Planer. Strukturierte Erfassung von Lebenszielen
+  (Immobilie, Pensionierung, Ausbildung, finanzielle Freiheit), Zeithorizonten,
+  Cashflow und Prioritaeten. Erstellt Zielhierarchie, Zeitstrahl und Massnahmenplan
+  als Markdown-Bericht und JSON. Schweizer Kontext (AHV/BVG/3a/CHF) als Standard,
+  anpassbar fuer andere Laender.
+repository: https://github.com/philippfrenzel/life-planner
+license: MIT
+author:
+  name: Philipp Frenzel
+  url: https://github.com/philippfrenzel
+keywords:
+  - financial-planning
+  - life-goals
+  - retirement
+  - swiss-finance
+  - ahv
+  - bvg
+  - pillar-3a
+  - fire
+  - cashflow
+  - zielbild
+  - lebensphasen
+  - openclaw
+
+spec:
+  skills:
+    - name: life-planner
+      path: skills/SKILL.md
+
+  instructions:
+    - name: swiss-finance-reference
+      path: references/swiss-finance.md
+
+  skillCategories:
+    - slug: financial-planning
+      label: Financial Planning
+      shortLabel: Finance
+      description: Life goal and financial planning tools
