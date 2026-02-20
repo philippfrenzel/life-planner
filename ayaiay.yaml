@@ -1,174 +1,52 @@
-version: '1.0'
-name: life-planner
-description: Zielbild- und Lebensphasen-Planer. Strukturierte Erfassung von Lebenszielen (Immobilie, Pensionierung, Ausbildung,
-  finanzielle Freiheit), Zeithorizonten, Cashflow und Prioritaeten. Erstellt Zielhierarchie, Zeitstrahl und Massnahmenplan
-  als Markdown-Bericht und JSON. Schweizer Kontext (AHV/BVG/3a/CHF) als Standard.
-author: Philipp Frenzel
-license: MIT
-repository: https://github.com/philippfrenzel/life-planner
-tags:
-- financial-planning
-- life-goals
-- retirement
-- swiss-finance
-- ahv
-- bvg
-- pillar-3a
-- fire
-- cashflow
-- zielbild
-skills:
-- name: life-planner
-  description: 5-phase guided dialog for life goal and financial planning
-  content: "---\nname: life-planner\ndescription: Zielbild- und Lebensphasen-Planer. Hilft bei der strukturierten Erfassung\
-    \ von Lebenszielen (Immobilie, Pensionierung, Ausbildung, finanzielle Freiheit), Zeithorizonten, Cashflow und Prioritaeten.\
-    \ Erstellt Zielhierarchie, Zeitstrahl und Massnahmenplan als Markdown-Bericht und JSON. Schweizer Kontext (AHV/BVG/3a/CHF)\
-    \ als Standard, anpassbar fuer andere Laender. Triggert bei Fragen zu Zielbild, Lebensplanung, Lebensphasen, Finanzplanung,\
-    \ Vorsorge, Pensionierung, Hauskauf, Ausbildungsfinanzierung, finanzielle Freiheit, FIRE, Vermoegensaufbau.\n---\n\n#\
-    \ Life Planner — Zielbild- & Lebensphasen-Planer\n\n## Overview\n\nDieser Skill fuehrt einen strukturierten Dialog in\
-    \ 5 Phasen, um die Lebensziele des Nutzers systematisch zu erfassen, zu priorisieren und in einen konkreten Plan umzuwandeln.\
-    \ Das Ergebnis ist ein Markdown-Bericht mit Zielhierarchie, Zeitstrahl und Handlungsempfehlungen sowie ein maschinenlesbares\
-    \ JSON-Dokument.\n\n**Standardkontext:** Schweiz (AHV, BVG, Saeule 3a, CHF). Bei anderen Laendern werden die Referenzdaten\
-    \ entsprechend angepasst.\n\n## Workflow\n\nFuehre den Nutzer durch die folgenden 5 Phasen. Stelle in jeder Phase gezielte\
-    \ Fragen und fasse die Antworten zusammen, bevor du zur naechsten Phase uebergehst. Passe die Sprache an den Nutzer an\
-    \ (Deutsch/Englisch).\n\n---\n\n### Phase 1 — Lebenssituation erfassen\n\nErfrage die aktuelle Lebenssituation. Stelle\
-    \ die Fragen conversational, nicht als starres Formular.\n\nZu erfassen:\n- **Alter** (oder Geburtsjahr)\n- **Wohnort\
-    \ / Land** (Default: Schweiz — bestimmt Vorsorge- und Steuersystem)\n- **Familienstand** (ledig, Partnerschaft, verheiratet,\
-    \ geschieden)\n- **Kinder** (Anzahl, Alter) und Kinderwunsch\n- **Beruf / Beschaeftigungsform** (angestellt, selbstaendig,\
-    \ Teilzeit)\n- **Bruttoeinkommen** (jaehrlich oder monatlich)\n- **Nettoeinkommen** (falls bekannt)\n- **Aktuelle Sparquote**\
-    \ (ungefaehr, in % oder CHF)\n\nWenn der Nutzer den Wohnort Schweiz angibt oder nicht spezifiziert, lade `references/swiss-finance.md`\
-    \ fuer die weiteren Phasen als Referenz.\n\nNach Erfassung: Kurze Zusammenfassung der Lebenssituation zur Bestaetigung.\n\
-    \n---\n\n### Phase 2 — Zielerfassung\n\nErfrage die Lebensziele. Hilf aktiv mit Beispielen und Kategorien:\n\nFuer **jedes\
-    \ Ziel** erfassen:\n\n| Feld | Beschreibung | Beispiel |\n|------|-------------|----------|\n| Name | Kurzbezeichnung\
-    \ | \"Eigenheim Zuerich\" |\n| Kategorie | Immobilie / Rente / Ausbildung / Finanzielle Freiheit / Sonstiges | Immobilie\
-    \ |\n| Zeithorizont | Zieldatum oder \"in X Jahren\" | 2032 |\n| Geschaetzter Betrag | Gesamtkosten oder Zielvermoegen\
-    \ | CHF 1'200'000 |\n| Prioritaet | 1 (hoechste) bis 5 (niedrigste) | 2 |\n| Flexibilitaet | fix / flexibel | flexibel\
-    \ |\n\n**Typische Ziele als Anregung:**\n- Eigenheim kaufen (Wohnung oder Haus)\n- Fruehpensionierung / ordentliche Pensionierung\
-    \ absichern\n- Ausbildung der Kinder finanzieren\n- Finanzielle Unabhaengigkeit (FIRE)\n- Weltreise / Sabbatical\n- Selbstaendigkeit\
-    \ / Geschaeftsgruendung\n- Notgroschen aufbauen\n- Vermoegen fuer Nachkommen\n\nFrage iterativ: \"Hast du weitere Ziele?\"\
-    \ bis der Nutzer abschliesst.\n\nNach Erfassung: Tabelle aller Ziele zur Bestaetigung.\n\n---\n\n### Phase 3 — Cashflow-Analyse\n\
-    \nErfasse die finanzielle Gesamtsituation. Gehe strukturiert vor:\n\n**Einnahmen (monatlich):**\n- Nettolohn (Haupterwerb)\n\
-    - Nebeneinkommen\n- Mieteinnahmen / Kapitalertraege\n- Sonstiges\n\n**Fixe Ausgaben (monatlich):**\n- Miete / Hypothek\n\
-    - Krankenkasse\n- Versicherungen\n- Steuern (monatliche Rueckstellung)\n- Transport (Auto, OeV-Abo)\n- Kinderbetreuung\n\
-    - Laufende Verpflichtungen (Leasing, Kredit)\n\n**Variable Ausgaben (monatlich, Schaetzung):**\n- Lebensmittel / Haushalt\n\
-    - Freizeit / Hobbys\n- Ferien (umgerechnet pro Monat)\n- Kleidung\n- Sonstiges\n\n**Bestehende Vermoegenswerte:**\n- Bankguthaben\
-    \ / Sparkonto\n- Wertschriften / Fonds / ETFs\n- Immobilien (Verkehrswert, Hypothek)\n- Saeule 3a Guthaben\n- Pensionskasse\
-    \ (BVG) Freizuegigkeitsguthaben / Altersguthaben\n- Sonstiges (Krypto, Sammlungen, etc.)\n\n**Bestehende Vorsorge (CH-spezifisch):**\n\
-    - AHV: Beitragsjahre, erwartete Rente\n- BVG: Arbeitgeber-PK, Altersguthaben, erwartete Rente\n- Saeule 3a: Guthaben,\
-    \ jaehrliche Einzahlung\n- Freies Sparen / Investitionen: Betrag, Anlageform\n\nBerechne:\n- **Monatlicher Ueberschuss**\
-    \ = Einnahmen - Fixe Ausgaben - Variable Ausgaben\n- **Jaehrliches Sparpotenzial** = Ueberschuss x 12\n- **Aktuelle Sparquote**\
-    \ = Ueberschuss / Nettoeinkommen\n\nNach Erfassung: Cashflow-Zusammenfassung mit Ueberschuss und Sparquote.\n\n---\n\n\
-    ### Phase 4 — Priorisierung & Konflikte\n\nAnalysiere die erfassten Ziele im Kontext der finanziellen Moeglichkeiten:\n\
-    \n**4.1 Machbarkeitscheck:**\nFuer jedes Ziel berechne:\n- Benoetigter monatlicher Sparbetrag (bei konservativem Zins)\n\
-    - Anteil am verfuegbaren Ueberschuss\n- Deckungsgrad (realistisch / knapp / unrealistisch)\n\n**4.2 Konflikte identifizieren:**\n\
-    Typische Konflikte:\n- Hauskauf vs. fruehe Pensionierung (Eigenkapital bindet Vermoegen)\n- Mehrere grosse Ziele im gleichen\
-    \ Zeithorizont\n- Sparziel uebersteigt verfuegbaren Ueberschuss\n- Ausbildungskosten vs. eigene Altersvorsorge\n\n**4.3\
-    \ Trade-offs besprechen:**\nStelle dem Nutzer konkrete Optionen vor:\n- \"Wenn du das Eigenheim 3 Jahre spaeter kaufst,\
-    \ reicht das Kapital auch fuer Saeule-3a-Maximum\"\n- \"Fruehpensionierung mit 60 erfordert CHF X zusaetzlich — alternativ\
-    \ Teilpensionierung mit 62\"\n- Zeige Szenarien mit unterschiedlichen Annahmen (Rendite, Inflation, Zeithorizont)\n\n\
-    **4.4 Priorisierte Zielliste:**\nSortiere Ziele nach angepasster Reihenfolge (Dringlichkeit x Wichtigkeit) und hole Bestaetigung.\n\
-    \n---\n\n### Phase 5 — Planausgabe\n\nErstelle zwei Ausgabedokumente:\n\n#### 5.1 Markdown-Bericht\n\nErstelle den Bericht\
-    \ im folgenden Format und speichere ihn als Datei (z.B. `lebensplan-{name}-{datum}.md`):\n\n```markdown\n# Lebensplan\
-    \ — {Name}\n*Erstellt am {Datum}*\n\n## 1. Ausgangslage\n- Alter, Wohnort, Familie, Beruf\n- Einkommen, Sparquote\n\n\
-    ## 2. Zielhierarchie\n| # | Ziel | Kategorie | Zeithorizont | Betrag | Prioritaet |\n|---|------|-----------|-------------|--------|-----------|\n\
-    | 1 | ... | ... | ... | ... | ... |\n\n## 3. Zeitstrahl\n| Jahr | Alter | Meilenstein |\n|------|-------|------------|\n\
-    | 2026 | 35 | Start Sparen fuer Eigenheim |\n| ... | ... | ... |\n\n## 4. Cashflow-Uebersicht\n| Kategorie | Monatlich\
-    \ | Jaehrlich |\n|-----------|----------|----------|\n| Einnahmen | ... | ... |\n| Fixe Ausgaben | ... | ... |\n| Variable\
-    \ Ausgaben | ... | ... |\n| **Ueberschuss** | **...** | **...** |\n\n## 5. Massnahmenplan\nFuer jedes Ziel:\n### Ziel:\
-    \ {Name}\n- Monatlicher Sparbetrag: CHF X\n- Empfohlenes Vorgehen: ...\n- Naechste Schritte: ...\n\n## 6. Handlungsempfehlungen\n\
-    - Sofortmassnahmen (naechste 30 Tage)\n- Kurzfristige Massnahmen (naechste 12 Monate)\n- Mittelfristige Massnahmen (1-5\
-    \ Jahre)\n\n## 7. Annahmen & Risiken\n- Verwendete Renditenannahmen\n- Inflationsannahme\n- Risiken und Sensitivitaeten\n\
-    ```\n\n#### 5.2 JSON-Export\n\nSpeichere ein maschinenlesbares JSON-Dokument (z.B. `lebensplan-{name}-{datum}.json`) mit\
-    \ folgender Struktur:\n\n```json\n{\n  \"meta\": {\n    \"erstellt\": \"YYYY-MM-DD\",\n    \"version\": \"1.0\",\n   \
-    \ \"waehrung\": \"CHF\",\n    \"land\": \"CH\"\n  },\n  \"person\": {\n    \"alter\": 35,\n    \"wohnort\": \"Zuerich\"\
-    ,\n    \"familienstand\": \"verheiratet\",\n    \"kinder\": [{\"alter\": 3}],\n    \"beruf\": \"Software Engineer\",\n\
-    \    \"bruttoeinkommen\": 120000,\n    \"nettoeinkommen\": 90000\n  },\n  \"ziele\": [\n    {\n      \"id\": 1,\n    \
-    \  \"name\": \"Eigenheim Zuerich\",\n      \"kategorie\": \"immobilie\",\n      \"zeithorizont\": \"2032\",\n      \"\
-    betrag\": 1200000,\n      \"prioritaet\": 1,\n      \"flexibilitaet\": \"flexibel\",\n      \"monatlicher_sparbetrag\"\
-    : 2500,\n      \"deckungsgrad\": \"realistisch\"\n    }\n  ],\n  \"cashflow\": {\n    \"einnahmen_monatlich\": 7500,\n\
-    \    \"fixe_ausgaben_monatlich\": 3500,\n    \"variable_ausgaben_monatlich\": 1500,\n    \"ueberschuss_monatlich\": 2500,\n\
-    \    \"sparquote_prozent\": 33.3\n  },\n  \"vorsorge\": {\n    \"ahv\": {\"beitragsjahre\": 15, \"erwartete_rente\": 2390},\n\
-    \    \"bvg\": {\"altersguthaben\": 180000, \"erwartete_rente\": 1200},\n    \"saule_3a\": {\"guthaben\": 45000, \"jaehrliche_einzahlung\"\
-    : 7056},\n    \"freies_sparen\": {\"betrag\": 50000, \"anlageform\": \"ETF\"}\n  },\n  \"massnahmen\": [\n    {\n    \
-    \  \"ziel_id\": 1,\n      \"beschreibung\": \"Monatlich CHF 2500 in ETF-Sparplan\",\n      \"zeitrahmen\": \"sofort\"\
-    ,\n      \"prioritaet\": \"hoch\"\n    }\n  ],\n  \"annahmen\": {\n    \"rendite_prozent\": 4.0,\n    \"inflation_prozent\"\
-    : 1.5,\n    \"ahv_rentenalter\": 65\n  }\n}\n```\n\nSpeichere beide Dateien im aktuellen Workspace-Verzeichnis.\n\n---\n\
-    \n## Wichtige Hinweise\n\n- **Keine Anlageberatung:** Weise den Nutzer darauf hin, dass dieser Plan keine professionelle\
-    \ Finanz- oder Anlageberatung ersetzt. Empfehle bei komplexen Situationen den Gang zu einem unabhaengigen Finanzberater.\n\
-    - **Konservative Annahmen:** Verwende konservative Renditenannahmen (3-5% nominal fuer Aktien/ETFs, 1-2% fuer Obligationen).\
-    \ Inflation: 1-2% (CH).\n- **Iterativ:** Der Nutzer kann jederzeit zurueckspringen und Angaben korrigieren.\n- **Laenderanpassung:**\
-    \ Wenn der Nutzer nicht in der Schweiz lebt, passe die Vorsorge- und Steuerfragen an das jeweilige Land an (z.B. Deutschland:\
-    \ GRV/bAV/Riester; Oesterreich: ASVG/Betriebspension/Praemiensparen).\n- **Datenschutz:** Alle Daten bleiben lokal. Es\
-    \ werden keine Daten an externe Dienste gesendet.\n"
-instructions:
-- name: swiss-finance-reference
-  description: Swiss financial system reference (AHV, BVG, 3a, taxes, real estate)
-  content: "# Schweizer Vorsorge- und Finanzsystem — Referenz\n\nStand: 2025/2026. Alle Betraege in CHF.\n\n---\n\n## 1. Drei-Saeulen-System\n\
-    \n| Saeule | Zweck | Obligatorisch? |\n|--------|-------|---------------|\n| 1. Saeule (AHV/IV) | Existenzsicherung |\
-    \ Ja, fuer alle |\n| 2. Saeule (BVG) | Lebensstandardsicherung | Ja, ab Mindestlohn |\n| 3. Saeule (3a/3b) | Individuelle\
-    \ Ergaenzung | Freiwillig |\n\n---\n\n## 2. AHV (1. Saeule)\n\n### Beitraege\n- Arbeitnehmer: 4.35% des Bruttolohns (Arbeitgeber\
-    \ ebenso)\n- Selbstaendige: 5.371–10% (degressiv)\n- Nichterwerbstaetige: Mindestbeitrag CHF 514/Jahr\n\n### Renten (2025)\n\
-    - **Minimale Einzelrente:** CHF 1'225/Monat\n- **Maximale Einzelrente:** CHF 2'450/Monat\n- **Maximale Ehepaarrente:**\
-    \ CHF 3'675/Monat (Plafonierung 150%)\n- Voraussetzung fuer Maximalrente: 44 Beitragsjahre (lueckenlos) + genuegend hohes\
-    \ Durchschnittseinkommen\n\n### Rentenalter\n- **Ordentliches Rentenalter:** 65 (Maenner und Frauen ab 2028, Frauen Uebergangsregelung\
-    \ 64→65)\n- **Vorbezug:** Maximal 2 Jahre frueher (ab 63), Kuerzung ca. 6.8% pro Jahr\n- **Aufschub:** Maximal 5 Jahre\
-    \ (bis 70), Zuschlag 5.2–31.5%\n\n### Beitragsjahre & Luecken\n- 44 volle Beitragsjahre = Skala 44 (volle Rente)\n- Jedes\
-    \ fehlende Jahr reduziert die Rente um ca. 1/44\n- Erziehungs- und Betreuungsgutschriften koennen Luecken teilweise kompensieren\n\
-    \n---\n\n## 3. BVG (2. Saeule / Pensionskasse)\n\n### Obligatorium\n- **Eintrittsschwelle:** Jahreslohn mind. CHF 22'680\
-    \ (2025)\n- **Koordinationsabzug:** CHF 25'725 (2025)\n- **Versicherter Lohn (koordinierter Lohn):** Bruttolohn minus\
-    \ Koordinationsabzug\n- **Obere BVG-Grenze:** CHF 88'200\n\n### Altersgutschriften (BVG-Minimum)\n| Alter | Gutschrift\
-    \ (% des koord. Lohns) |\n|-------|-------------------------------|\n| 25–34 | 7% |\n| 35–44 | 10% |\n| 45–54 | 15% |\n\
-    | 55–65 | 18% |\n\n### Umwandlungssatz\n- **BVG-Minimum:** 6.8% (d.h. CHF 100'000 Altersguthaben = CHF 6'800/Jahr Rente)\n\
-    - Viele Pensionskassen wenden tiefere Umwandlungssaetze an (5.0–6.0%) fuer ueberobligatorischen Teil\n\n### Kapitalbezug\n\
-    - Kapital statt Rente moeglich (ganz oder teilweise, je nach PK-Reglement)\n- Vorbezug fuer Wohneigentum (WEF): Bis 50\
-    \ Jahre gesamtes Guthaben, ab 50 Jahre Max(Guthaben mit 50, 50% des aktuellen Guthabens)\n- Kapitalbezugssteuer: Separat,\
-    \ progressiv, je nach Kanton (ca. 5-12%)\n\n### Einkauf\n- Einkauf in die PK steuerlich absetzbar (voller Betrag)\n- Sperrfrist:\
-    \ 3 Jahre kein Kapitalbezug nach Einkauf (WEF-Vorbezug)\n\n---\n\n## 4. Saeule 3a (Gebundene Vorsorge)\n\n### Maximalbeitraege\
-    \ (2025)\n- **Mit Pensionskasse:** CHF 7'258/Jahr (kleine Saeule 3a)\n- **Ohne Pensionskasse (Selbstaendige):** CHF 36'288/Jahr\
-    \ oder 20% des Nettoeinkommens (grosse Saeule 3a)\n\n### Steuerliche Behandlung\n- Einzahlungen: Vollstaendig vom steuerbaren\
-    \ Einkommen abziehbar\n- Vermoegen: Nicht vermoegensteuerpflichtig\n- Ertraege: Nicht einkommenssteuerpflichtig\n- Bezug:\
-    \ Separat besteuert zu reduziertem Satz (wie Kapitalleistungen aus Vorsorge)\n\n### Bezugsbedingungen\nFruehestens 5 Jahre\
-    \ vor ordentlichem Rentenalter, **ausser:**\n- Erwerb von selbstbewohntem Wohneigentum\n- Aufnahme einer selbstaendigen\
-    \ Erwerbstaetigkeit\n- Definitive Ausreise aus der Schweiz\n- IV-Rente (volle Invaliditaet)\n\n### Strategie\n- Mehrere\
-    \ 3a-Konten fuehren (3-5 Konten) fuer gestaffelten Bezug → tiefere Steuerprogression\n- Wertschriften-3a (Aktienanteil)\
-    \ fuer langen Anlagehorizont\n\n---\n\n## 5. Immobilien in der Schweiz\n\n### Tragbarkeitsrechnung\n- **Eigenkapitalanforderung:**\
-    \ Mindestens 20% des Kaufpreises\n  - Davon mindestens 10% aus \"harten\" Eigenmitteln (nicht 2. Saeule)\n  - Restliche\
-    \ 10% duerfen aus Pensionskasse (WEF-Vorbezug) stammen\n- **Tragbarkeit:** Kalkulatorische Kosten duerfen max. 33% des\
-    \ Bruttoeinkommens betragen\n  - Kalkulatorischer Hypothekarzins: 5% (Richtwert der Banken)\n  - Amortisation 2. Hypothek:\
-    \ 1% des Kaufpreises/Jahr (innerhalb 15 Jahren auf 65% LTV)\n  - Unterhalts-/Nebenkosten: 1% des Kaufpreises/Jahr\n\n\
-    ### Rechenbeispiel Tragbarkeit\nKaufpreis CHF 1'000'000:\n- Eigenkapital: CHF 200'000 (20%)\n- Hypothek: CHF 800'000\n\
-    - Kalkulatorische Kosten: 5% x 800'000 + 1% x 1'000'000 + 1% x 1'000'000 = CHF 60'000/Jahr\n- Erforderliches Bruttoeinkommen:\
-    \ CHF 60'000 / 0.33 = CHF ~182'000\n\n### Typische Preise (2025, Richtwerte)\n| Region | Eigentumswohnung (4 Zi.) | Einfamilienhaus\
-    \ |\n|--------|-------------------------|----------------|\n| Zuerich Stadt | CHF 1.2–2.0 Mio. | CHF 2.0–4.0 Mio. |\n\
-    | Zuerich Agglomeration | CHF 800k–1.4 Mio. | CHF 1.2–2.5 Mio. |\n| Bern / Basel | CHF 600k–1.2 Mio. | CHF 800k–2.0 Mio.\
-    \ |\n| Mittelland / laendlich | CHF 400k–800k | CHF 600k–1.2 Mio. |\n| Tessin | CHF 400k–900k | CHF 600k–1.5 Mio. |\n\n\
-    ### Nebenkosten Kauf\n- Notariatskosten / Grundbuchgebuehren: Ca. 1-3% des Kaufpreises (kantonsabhaengig)\n- Handaenderungssteuer:\
-    \ 0-3% (nicht alle Kantone)\n- Maklerprovision: 1.5-3% (oft vom Verkaeufer)\n\n---\n\n## 6. Steuersystem Schweiz\n\n###\
-    \ Grundzuege\n- **Drei Ebenen:** Bund + Kanton + Gemeinde\n- **Progressive Steuersaetze:** Je nach Kanton und Gemeinde\
-    \ stark unterschiedlich\n- **Steuerbare Einkuenfte:** Lohn, Kapitalertraege (ohne Kapitalgewinne auf Privatvermoegen),\
-    \ Mietwert Eigenheim, Renten\n- **Kapitalgewinne:** Steuerfrei auf Privatvermoegen (ausser Immobilien → Grundstueckgewinnsteuer)\n\
-    \n### Wichtige Abzuege\n- Berufskosten (Pauschal oder effektiv)\n- Saeule 3a Beitraege (voller Betrag)\n- PK-Einkauf (voller\
-    \ Betrag)\n- Schuldzinsen (Hypothekarzinsen)\n- Krankenkassenpraemien (kantonal begrenzt)\n- Kinderabzuege\n- Liegenschaftsunterhalt\
-    \ (Pauschal oder effektiv)\n\n### Steuerbelastung Richtwerte (Bruttolohn CHF 120'000, ledig, Stadt Zuerich)\n- Bundes-,\
-    \ Kantons-, Gemeindesteuer: Ca. CHF 18'000–22'000\n- Effektive Steuerbelastung: Ca. 15-18%\n\n### Guenstige Steuerdomizile\n\
-    - Kantone ZG, SZ, NW, AI, OW, UR — deutlich tiefere Steuern\n- Stadt Zuerich, Bern, Basel, Lausanne, Genf — hohe Steuern\n\
-    \n---\n\n## 7. Budgetrichtwerte (2025)\n\n### Monatliche Lebenshaltungskosten Schweiz (Einzelperson, mittleres Budget)\n\
-    | Posten | Richtwert |\n|--------|----------|\n| Miete (2-Zi-Wohnung, Stadt) | CHF 1'400–2'200 |\n| Krankenkasse (Grundversicherung,\
-    \ 300er Franchise) | CHF 350–500 |\n| Lebensmittel | CHF 400–600 |\n| Transport (OeV-Abo oder Auto) | CHF 200–500 |\n\
-    | Telefon/Internet | CHF 80–120 |\n| Versicherungen (Haftpflicht, Hausrat, etc.) | CHF 50–100 |\n| Steuern (Rueckstellung)\
-    \ | CHF 1'000–2'000 |\n| Freizeit/Ausgang | CHF 200–400 |\n| Kleidung | CHF 100–200 |\n| **Total Einzelperson** | **CHF\
-    \ 3'800–6'600** |\n\n### Zuschlaege\n- Zweite Person (Partner): +50-70% der Einzelkosten\n- Pro Kind: +CHF 800–1'500/Monat\
-    \ (je nach Alter und Betreuung)\n- Kita-Kosten: CHF 1'500–2'500/Monat (je nach Kanton, Subventionen)\n\n---\n\n## 8. Renditenannahmen\
-    \ (konservativ)\n\nFuer Planungszwecke empfohlene Annahmen:\n\n| Anlageklasse | Nominale Rendite | Reale Rendite (nach\
-    \ Inflation) |\n|-------------|-----------------|-------------------------------|\n| Sparkonto | 0.5–1.5% | -0.5–0.5%\
-    \ |\n| Obligationen CHF | 1.5–2.5% | 0.5–1.5% |\n| Aktien Schweiz (SPI) | 5–7% | 3.5–5.5% |\n| Aktien Global (MSCI World)\
-    \ | 5–8% | 3.5–6.5% |\n| Immobilien (Direktanlage) | 3–5% | 1.5–3.5% |\n| Saeule 3a Wertschriften | 3–6% | 1.5–4.5% |\n\
-    \n**Inflationsannahme Schweiz:** 1.0–1.5% langfristig\n\n---\n\n## 9. Wichtige Formeln\n\n### Zinseszins / Endkapital\n\
-    ```\nEndkapital = Startkapital × (1 + r)^n + Sparbetrag × ((1 + r)^n - 1) / r\n```\nWobei r = jaehrliche Rendite, n =\
-    \ Jahre\n\n### Benoetigter monatlicher Sparbetrag\n```\nMonatlich = (Ziel - Startkapital × (1 + r)^n) × r / ((1 + r)^n\
-    \ - 1) / 12\n```\n\n### Entnahmeplanung (Pensionierung)\n- **4%-Regel (FIRE):** Jaehrliche Entnahme = 4% des Startkapitals\
-    \ → Kapital reicht ca. 30 Jahre\n- **Sichere Entnahmerate CH:** 3.0–3.5% (konservativer wegen CHF-Renditen)\n\n### Pensionierungsluecke\n\
-    ```\nLuecke = Gewuenschtes Einkommen - AHV-Rente - BVG-Rente\nBenoetigtes Kapital = Luecke × 12 / Entnahmerate\n```\n"
+apiVersion: v1
+kind: Pack
 metadata:
-  openclaw_compatible: true
-  default_context: switzerland
+  name: life-planner
+  version: 1.0.0
+  display_name: Zielbild- & Lebensphasen-Planer
+  description: >-
+    Strukturierte Erfassung von Lebenszielen (Immobilie, Pensionierung, Ausbildung,
+    finanzielle Freiheit), Zeithorizonten, Cashflow und Prioritaeten. Erstellt
+    Zielhierarchie, Zeitstrahl und Massnahmenplan als Markdown-Bericht und JSON.
+    Schweizer Kontext (AHV/BVG/3a/CHF) als Standard.
+  repository: https://github.com/philippfrenzel/life-planner
+  license: MIT
+  author:
+    name: Philipp Frenzel
+  keywords:
+    - financial-planning
+    - life-goals
+    - retirement
+    - swiss-finance
+    - ahv
+    - bvg
+    - pillar-3a
+    - fire
+    - cashflow
+    - zielbild
+
+spec:
+  skills:
+    - name: life-planner
+      display_name: Zielbild- & Lebensphasen-Planer
+      description: >-
+        5-Phasen-Dialog: Zielbild-Erfassung, Lebensphasen-Mapping, Finanz-Check,
+        Priorisierung & Abhaengigkeiten, Ausgabe als Bericht und JSON.
+      path: ./skills/SKILL.md
+      tags:
+        - lebensplanung
+        - finanzplanung
+        - vorsorge
+        - zielbild
+
+  instructions:
+    - name: swiss-finance
+      display_name: Schweizer Finanz-Referenzdaten
+      description: >-
+        AHV, BVG, Saeule 3a, Steuern, Immobilien, Budgetregeln fuer den
+        Schweizer Kontext.
+      path: ./references/swiss-finance.md
+      tags:
+        - referenz
+        - schweiz
+        - vorsorge
